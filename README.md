@@ -1,8 +1,10 @@
 # Odoocito - Extension de Inspeccion Profunda y Desarrollo para Odoo ERP
 
-**Odoocito** es una extension de nivel profesional para el desarrollo, auditoria e ingenieria inversa en Odoo ERP. Funciona de manera universal en todas las versiones modernas de Odoo (**14.0, 15.0, 16.0, 17.0, 18.0 y 19+**), tanto en ediciones **Community** como **Enterprise**, asi como en despliegues con **Odoo Studio**.
+**Odoocito** es una extension de nivel profesional para el desarrollo, auditoria e ingenieria inversa en Odoo ERP. Funciona de manera universal en todas las versiones modernas de Odoo (**14.0, 15.0, 16.0, 17.0, 18.0, 19.0 y v20+**), tanto en ediciones **Community** como **Enterprise**, asi como en despliegues con **Odoo Studio**.
 
 Proporciona a desarrolladores, consultores tecnicos y arquitectos una suite completa de herramientas integradas en el navegador: inspeccion visual de campos, analisis del ciclo de vida y trazabilidad de ejecucion, arbol jerarquico de vistas con creacion de vistas heredadas y gestion de permisos ACL en vivo, inspeccion reactiva de componentes OWL y PoS, catalogo de automatizaciones y una consola Shell ORM interactiva con persistencia local.
+
+> **Instalacion Oficial (Mozilla Firefox):** Puedes instalar Odoocito directamente desde [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/odoo-super-inspector/). **Hasta el momento, la extension esta disponible unicamente para Mozilla Firefox.**
 
 ---
 
@@ -101,7 +103,7 @@ Proporciona a desarrolladores, consultores tecnicos y arquitectos una suite comp
 ## Estructura del Proyecto
 
 ```text
-d:\odoo-extension-search\
+odoocito/
 ├── background\
 │   └── service_worker.js         # Service Worker para atajos de teclado e inyeccion
 ├── icons\
@@ -125,7 +127,7 @@ d:\odoo-extension-search\
 │   ├── popup.html                # Popup de control rapido
 │   ├── popup.js                  # Logica de activacion y conmutador de modo debug
 │   └── white_theme.css           # Estilos complementarios
-├── manifest.json                 # Descriptor Manifest V3 compatible con Firefox y Chrome
+├── manifest.json                 # Descriptor Manifest V3 para Mozilla Firefox
 ├── odoocito.zip                  # Archivo comprimido listo para distribucion o carga
 └── README.md                     # Documentacion tecnica del proyecto
 ```
@@ -134,37 +136,29 @@ d:\odoo-extension-search\
 
 ## Como Instalar la Extension
 
-### En Mozilla Firefox
+> **Importante:** Hasta el momento, Odoocito esta disponible **unicamente para Mozilla Firefox**.
+
+### Instalacion Oficial en Mozilla Firefox (Recomendada)
+1. Ingresa a la pagina oficial en Firefox Add-ons:
+   https://addons.mozilla.org/en-US/firefox/addon/odoo-super-inspector/
+2. Haz clic en **"Add to Firefox"** (Agregar a Firefox).
+3. Confirma los permisos solicitados y la extension quedara lista para usar.
+
+### Instalacion Manual en Mozilla Firefox (Desarrollo / Pruebas)
 1. Abre Mozilla Firefox e ingresa en la barra de direcciones:
    ```text
    about:debugging#/runtime/this-firefox
    ```
 2. Haz clic en el boton **"Cargar complemento temporal..."** (Load Temporary Add-on).
-3. Navega hasta la carpeta del proyecto:
-   ```text
-   D:\odoo-extension-search
-   ```
+3. Navega hasta la carpeta del repositorio clonado (`odoocito/`).
 4. Selecciona el archivo **`manifest.json`** y presiona **Abrir** (o selecciona directamente el archivo **`odoocito.zip`**).
 5. La extension quedara inmediatamente lista para su uso.
-
-### En Google Chrome / Microsoft Edge / Brave
-1. Abre tu navegador basado en Chromium e ingresa en la barra de direcciones:
-   ```text
-   chrome://extensions
-   ```
-2. Activa el interruptor **"Modo de desarrollador"** (Developer mode) en la esquina superior derecha.
-3. Haz clic en el boton **"Cargar descomprimida"** (Load unpacked).
-4. Selecciona la carpeta raiz del proyecto:
-   ```text
-   D:\odoo-extension-search
-   ```
-5. La extension quedara anadida a tu barra de herramientas.
 
 ---
 
 ## Guia Rapida de Uso
 
-1. **Inicia sesion** en tu instancia de Odoo (v14 a v19+).
+1. **Inicia sesion** en tu instancia de Odoo (v14 a v20+).
 2. **Abre Odoocito** mediante cualquiera de estas opciones:
    - Presiona el atajo de teclado: `Alt + O`.
    - Haz clic sobre el icono de **Odoocito** en la barra superior del navegador.
