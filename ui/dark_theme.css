@@ -1,0 +1,1580 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+#odoo-super-inspector-container,
+#odoo-super-inspector-container.odoo-theme-dark {
+  --odoo-brand-purple: #714B67;
+  --odoo-brand-purple-hover: #855b7b;
+  --odoo-accent-lilac: #714B67;
+  --odoo-accent-lilac-soft: #875A7B;
+  --odoo-accent-lilac-dim: rgba(113, 75, 103, 0.12);
+  --odoo-border-purple: rgba(113, 75, 103, 0.25);
+  --panel-bg: #111317;
+  --header-bg: #16181f;
+  --nav-bg: #0d0e12;
+  --nav-border: #1e2129;
+  --card-bg: #181a22;
+  --card-hover-bg: #1e212b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-highlight: #cbd5e1;
+  --text-title: #94a3b8;
+  --border-color: #262934;
+  --border-hover: #3b4052;
+  --btn-bg: #1a1c24;
+  --btn-text: #e2e8f0;
+  --btn-border: #2a2e3b;
+  --btn-hover-border: #475065;
+  --btn-primary-bg: #714B67;
+  --btn-primary-hover: #855b7b;
+  --btn-primary-text: #ffffff;
+  --shadow-panel: -10px 0 35px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --modal-backdrop: rgba(10, 11, 15, 0.82);
+  --modal-dialog-bg: #14161e;
+  --code-bg: #0b0c12;
+}
+
+#odoo-super-inspector-container.odoo-theme-light {
+  --odoo-brand-purple: #714B67;
+  --odoo-brand-purple-hover: #5d3d54;
+  --odoo-accent-lilac: #714B67;
+  --odoo-accent-lilac-soft: #875A7B;
+  --odoo-accent-lilac-dim: rgba(113, 75, 103, 0.08);
+  --odoo-border-purple: rgba(113, 75, 103, 0.18);
+  --panel-bg: #f8fafc;
+  --header-bg: #ffffff;
+  --nav-bg: #f1f5f9;
+  --nav-border: #e2e8f0;
+  --card-bg: #ffffff;
+  --card-hover-bg: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-highlight: #1e293b;
+  --text-title: #475569;
+  --border-color: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --btn-bg: #ffffff;
+  --btn-text: #0f172a;
+  --btn-border: #cbd5e1;
+  --btn-hover-border: #94a3b8;
+  --btn-primary-bg: #714B67;
+  --btn-primary-hover: #5d3d54;
+  --btn-primary-text: #ffffff;
+  --shadow-panel: -6px 0 28px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --modal-backdrop: rgba(15, 23, 42, 0.6);
+  --modal-dialog-bg: #ffffff;
+  --code-bg: #f8fafc;
+}
+
+#odoo-super-inspector-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 560px;
+  min-width: 360px;
+  max-width: min(1500px, 95vw);
+  height: 100vh;
+  background: var(--panel-bg);
+  color: var(--text-main);
+  box-shadow: var(--shadow-panel);
+  border-left: 1px solid var(--border-color);
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  overflow: hidden;
+  z-index: 2147483640;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  box-sizing: border-box;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease;
+}
+
+.odoo-inspector-resize-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 100%;
+  cursor: ew-resize;
+  z-index: 2147483647;
+  background: transparent;
+  user-select: none;
+  touch-action: none;
+  transition: background-color 0.2s ease;
+}
+
+.odoo-inspector-resize-handle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--border-color);
+  opacity: 0.6;
+  transition: opacity 0.2s ease, background-color 0.2s ease, height 0.2s ease;
+}
+
+.odoo-inspector-resize-handle:hover::before,
+.odoo-inspector-resize-handle.is-resizing::before {
+  opacity: 1;
+  background-color: var(--odoo-brand-purple);
+  height: 64px;
+}
+
+.odoo-inspector-resize-handle:hover,
+.odoo-inspector-resize-handle.is-resizing {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#odoo-super-inspector-container.is-resizing {
+  transition: none !important;
+  user-select: none !important;
+}
+
+#odoo-super-inspector-container * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+#odoo-super-inspector-container.inspector-panel-hidden {
+  transform: translateX(100%) !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+@keyframes odooPulseAnimation {
+  0% {
+    box-shadow: 0 0 0 0 rgba(113, 75, 103, 0.7), 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(113, 75, 103, 0), 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(113, 75, 103, 0), 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@keyframes odooSpinnerRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.odoo-inspector-spinner-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.odoo-inspector-spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--odoo-brand-purple);
+  border-right-color: var(--odoo-accent-lilac-soft);
+  animation: odooSpinnerRotate 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+.odoo-inherited-view-row {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.odoo-inherited-view-row:hover {
+  background: rgba(113, 75, 103, 0.14);
+}
+
+#odoo-super-inspector-floating-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #231228;
+  color: #ffffff;
+  border: 2px solid rgba(186, 133, 172, 0.45);
+  cursor: pointer;
+  z-index: 2147483630;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  animation: odooPulseAnimation 2.2s infinite ease-out;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#odoo-super-inspector-floating-toggle:hover {
+  background: #2e1834;
+  border-color: rgba(255, 255, 255, 0.7);
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65), 0 0 12px rgba(186, 133, 172, 0.4);
+}
+
+.odoo-inspector-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.odoo-inspector-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.odoo-inspector-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+
+.odoo-inspector-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+.odoo-inspector-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.odoo-inspector-theme-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--text-muted);
+  border: 1px solid var(--btn-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.odoo-inspector-theme-toggle:hover {
+  border-color: var(--btn-hover-border);
+  color: var(--text-main);
+  background: var(--card-hover-bg);
+}
+
+.odoo-theme-icon-sun {
+  display: none;
+}
+
+.odoo-theme-icon-moon {
+  display: block;
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-theme-icon-sun {
+  display: block;
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-theme-icon-moon {
+  display: none;
+}
+
+.odoo-inspector-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border-radius: 8px;
+  white-space: nowrap;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.odoo-inspector-btn:hover {
+  border-color: var(--btn-hover-border);
+  color: var(--text-main);
+  background-color: var(--card-hover-bg);
+}
+
+.odoo-inspector-btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+  font-weight: 800;
+}
+
+.odoo-inspector-btn-primary:hover {
+  background-color: var(--odoo-brand-purple-hover);
+  color: #ffffff;
+  border-color: var(--odoo-brand-purple-hover);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.odoo-inspector-btn-active {
+  background-color: var(--odoo-brand-purple);
+  color: #ffffff;
+  border-color: var(--odoo-brand-purple);
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.odoo-inspector-kbd-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: var(--btn-bg);
+  color: var(--text-highlight);
+  border: 1px solid var(--border-color);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.odoo-inspector-main-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel-bg);
+}
+
+.odoo-inspector-nav-rail {
+  width: 78px;
+  background-color: var(--nav-bg);
+  border-right: 1px solid var(--nav-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 8px;
+  flex-shrink: 0;
+  user-select: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.odoo-inspector-nav-tab {
+  width: 68px;
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+  position: relative;
+  gap: 4px;
+}
+
+.odoo-inspector-nav-tab:hover {
+  color: var(--text-main);
+  background-color: var(--card-bg);
+}
+
+.odoo-inspector-nav-tab.tab-active {
+  color: var(--text-main);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.odoo-inspector-nav-tab.tab-active::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background-color: var(--odoo-brand-purple);
+}
+
+.odoo-inspector-tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.odoo-inspector-tab-icon svg {
+  stroke: currentColor;
+}
+
+.odoo-inspector-tab-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  overflow: visible;
+}
+
+.odoo-inspector-content-area,
+.odoo-inspector-viewport,
+#odoo-inspector-content-viewport {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22px 24px 44px 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent;
+}
+
+.odoo-inspector-tab-pane {
+  display: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.odoo-inspector-tab-pane.pane-active {
+  display: block;
+}
+
+.odoo-inspector-section {
+  margin-bottom: 22px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.odoo-inspector-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-title);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 2px;
+}
+
+.odoo-inspector-section-title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--odoo-brand-purple);
+  flex-shrink: 0;
+}
+
+.odoo-inspector-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+  transition: background 0.15s ease, border-color 0.15s ease;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+}
+
+.odoo-inspector-card-clickable {
+  cursor: pointer;
+}
+
+.odoo-inspector-card-clickable:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.odoo-inspector-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 16px;
+  margin-bottom: 6px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.odoo-inspector-prop-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.odoo-inspector-prop-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  word-break: break-all;
+}
+
+.odoo-inspector-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.odoo-inspector-path-box {
+  background: var(--btn-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  word-break: break-all;
+  margin-top: 4px;
+}
+
+.odoo-inspector-copy-btn {
+  background: var(--btn-primary-bg);
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.odoo-inspector-copy-btn:hover {
+  background: var(--odoo-brand-purple-hover);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.odoo-inspector-code-snippet {
+  background: var(--btn-bg) !important;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-main);
+  overflow-x: auto;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.odoo-inspector-modal-backdrop,
+#odoo-inspector-code-wizard-modal,
+#odoo-child-records-table-modal,
+#odoo-action-detail-modal,
+#odoo-shell-guide-modal,
+#odoo-inspector-confirmation-modal,
+#odoo-create-inherited-view-modal-overlay,
+#odoo-expanded-console-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(10, 11, 16, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2147483645;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  box-sizing: border-box;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --odoo-brand-purple: #714B67;
+  --odoo-brand-purple-hover: #855b7b;
+  --odoo-accent-lilac: #714B67;
+  --odoo-accent-lilac-soft: #875A7B;
+  --panel-bg: #111317;
+  --header-bg: #16181f;
+  --card-bg: #181a22;
+  --card-hover-bg: #1e212b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-highlight: #cbd5e1;
+  --text-title: #94a3b8;
+  --border-color: #262934;
+  --btn-bg: #242938;
+  --btn-text: #f8fafc;
+  --btn-border: #434c64;
+  --btn-hover-border: #64748b;
+  --btn-primary-bg: #714B67;
+  --btn-primary-hover: #8e5881;
+  --btn-primary-text: #ffffff;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light,
+#odoo-inspector-code-wizard-modal.odoo-theme-light,
+#odoo-child-records-table-modal.odoo-theme-light,
+#odoo-action-detail-modal.odoo-theme-light,
+#odoo-shell-guide-modal.odoo-theme-light,
+#odoo-create-inherited-view-modal-overlay.odoo-theme-light,
+#odoo-expanded-console-modal-overlay.odoo-theme-light {
+  background-color: rgba(15, 23, 42, 0.45);
+  --panel-bg: #f8fafc;
+  --header-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-hover-bg: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-highlight: #1e293b;
+  --text-title: #475569;
+  --border-color: #e2e8f0;
+  --btn-bg: #ffffff;
+  --btn-text: #0f172a;
+  --btn-border: #cbd5e1;
+  --btn-hover-border: #94a3b8;
+  --btn-primary-bg: #714B67;
+  --btn-primary-hover: #5d3d54;
+  --btn-primary-text: #ffffff;
+}
+
+.odoo-inspector-modal-dialog {
+  background-color: #14161e !important;
+  border: 1px solid #262934 !important;
+  border-top: 4px solid #714B67 !important;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(113, 75, 103, 0.3) !important;
+  opacity: 1 !important;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog,
+.odoo-theme-light .odoo-inspector-modal-dialog {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-top: 4px solid #714B67 !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(113, 75, 103, 0.15) !important;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #262934 !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #16181f !important;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-modal-header,
+.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-modal-header {
+  border-bottom: 1px solid #e2e8f0 !important;
+  background-color: #ffffff !important;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-modal-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  background-color: #111317 !important;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-modal-body,
+.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-modal-body {
+  background-color: #f8fafc !important;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-card {
+  background-color: #181a22 !important;
+  border: 1px solid #262934 !important;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-card,
+.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-path-box {
+  background-color: #111317 !important;
+  border: 1px solid #262934 !important;
+  color: #cbd5e1 !important;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-path-box,
+.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-path-box {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-code-snippet {
+  background-color: #0d0e12 !important;
+  border: 1px solid #262934 !important;
+  color: #f1f5f9 !important;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-code-snippet,
+.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-code-snippet {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid #262934 !important;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background-color: #16181f !important;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-modal-footer,
+.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-modal-footer {
+  border-top: 1px solid #e2e8f0 !important;
+  background-color: #ffffff !important;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-btn {
+  background-color: #242938;
+  color: #f8fafc;
+  border: 1px solid #434c64;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: all 0.15s ease-in-out;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-btn:hover {
+  background-color: #31384c;
+  color: #ffffff;
+  border-color: #64748b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-btn-primary,
+.odoo-inspector-modal-dialog .odoo-modal-primary-btn {
+  background-color: #714B67 !important;
+  color: #ffffff !important;
+  border: 1px solid #945d86 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 8px rgba(113, 75, 103, 0.45) !important;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-btn-primary:hover,
+.odoo-inspector-modal-dialog .odoo-modal-primary-btn:hover {
+  background-color: #8c567e !important;
+  border-color: #b373a3 !important;
+  box-shadow: 0 4px 12px rgba(113, 75, 103, 0.65) !important;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-btn-close {
+  background-color: #202433;
+  color: #f1f5f9;
+  border: 1px solid #3d455c;
+  font-weight: 700;
+}
+
+.odoo-inspector-modal-dialog .odoo-inspector-btn-close:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-btn,
+.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-btn {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-btn:hover,
+.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.odoo-inspector-modal-backdrop.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-btn-close:hover,
+.odoo-theme-light .odoo-inspector-modal-dialog .odoo-inspector-btn-close:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.odoo-level-filter-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 0 10px 0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.odoo-level-filter-btn {
+  background: var(--btn-bg);
+  color: var(--text-muted);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.odoo-level-filter-btn:hover {
+  background: var(--card-hover-bg);
+  color: var(--text-main);
+  border-color: var(--btn-hover-border);
+}
+
+.odoo-level-filter-btn.active {
+  background: var(--odoo-brand-purple);
+  color: #ffffff;
+  border-color: var(--odoo-brand-purple);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.odoo-causal-route-box {
+  background: var(--btn-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.odoo-causal-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.odoo-causal-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.odoo-causal-node {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-main);
+}
+
+.odoo-causal-node.source {
+  border-color: var(--odoo-brand-purple);
+  background: var(--odoo-accent-lilac-dim);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.odoo-causal-arrow {
+  color: var(--text-muted);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.odoo-floating-icon svg {
+  display: block;
+}
+
+.odoo-view-filter-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.odoo-view-filter-btn:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.odoo-view-filter-btn.is-active {
+  border-color: var(--odoo-brand-purple);
+  background: var(--odoo-accent-lilac-dim);
+  box-shadow: 0 0 0 1px var(--odoo-brand-purple);
+}
+
+.odoo-view-filter-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 3px;
+}
+
+.odoo-views-clear-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: var(--odoo-brand-purple);
+  border: 1px solid var(--odoo-brand-purple);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-transform: uppercase;
+}
+
+.odoo-views-clear-filter-btn:hover {
+  background: var(--odoo-brand-purple-hover);
+  border-color: var(--odoo-brand-purple-hover);
+}
+
+.odoo-views-filter-indicator {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--odoo-brand-purple-hover);
+  background: var(--odoo-accent-lilac-dim);
+  border: 1px solid var(--odoo-border-purple);
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+#odoo-super-inspector-container input {
+  font-family: inherit;
+}
+
+#odoo-super-inspector-container.odoo-theme-light input {
+  color-scheme: light;
+}
+
+#odoo-super-inspector-container input,
+#odoo-super-inspector-container select,
+.odoo-inspector-modal-backdrop input,
+.odoo-inspector-modal-backdrop select,
+#odoo-create-inherited-view-modal-overlay input,
+#odoo-create-inherited-view-modal-overlay select,
+#odoo-expanded-console-modal-overlay input,
+#odoo-expanded-console-modal-overlay select {
+  color-scheme: dark;
+}
+
+#odoo-super-inspector-container select option,
+.odoo-inspector-modal-backdrop select option,
+#odoo-create-inherited-view-modal-overlay select option,
+#odoo-expanded-console-modal-overlay select option,
+select.odoo-inspector-search-input option {
+  background-color: #181a22 !important;
+  color: #f1f5f9 !important;
+}
+
+#odoo-super-inspector-container.odoo-theme-light input,
+#odoo-super-inspector-container.odoo-theme-light select,
+.odoo-inspector-modal-backdrop.odoo-theme-light input,
+.odoo-inspector-modal-backdrop.odoo-theme-light select,
+#odoo-create-inherited-view-modal-overlay.odoo-theme-light input,
+#odoo-create-inherited-view-modal-overlay.odoo-theme-light select,
+#odoo-expanded-console-modal-overlay.odoo-theme-light input,
+#odoo-expanded-console-modal-overlay.odoo-theme-light select {
+  color-scheme: light;
+}
+
+#odoo-super-inspector-container.odoo-theme-light select option,
+.odoo-inspector-modal-backdrop.odoo-theme-light select option,
+#odoo-create-inherited-view-modal-overlay.odoo-theme-light select option,
+#odoo-expanded-console-modal-overlay.odoo-theme-light select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.odoo-inspector-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-main);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-inspector-search-input {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-inspector-search-input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-inspector-search-input:focus {
+  border-color: var(--odoo-brand-purple);
+  box-shadow: 0 0 0 3px var(--odoo-accent-lilac-dim);
+  background-color: #ffffff;
+}
+
+#odoo-super-inspector-container.odoo-theme-dark .odoo-inspector-search-input {
+  background-color: var(--btn-bg);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+#odoo-super-inspector-container.odoo-theme-dark .odoo-inspector-search-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+#odoo-super-inspector-container.odoo-theme-dark .odoo-inspector-search-input:focus {
+  border-color: var(--odoo-brand-purple);
+  box-shadow: 0 0 0 3px var(--odoo-accent-lilac-dim);
+  background-color: var(--btn-bg);
+}
+
+.odoo-inspector-search-results {
+  margin-top: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-card-hover);
+  box-sizing: border-box;
+}
+
+.odoo-inspector-search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  font-size: 11px;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.odoo-inspector-search-item:last-child {
+  border-bottom: none;
+}
+
+.odoo-inspector-search-item:hover {
+  background-color: var(--card-hover-bg);
+}
+
+.odoo-inspector-guide-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-left: 3.5px solid var(--odoo-brand-purple);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.odoo-inspector-guide-header {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.odoo-inspector-guide-path {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--odoo-brand-purple-hover);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.odoo-inspector-trace-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.odoo-inspector-trace-step {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.odoo-inspector-trace-step:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.odoo-inspector-trace-step-num {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--odoo-brand-purple-hover);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.odoo-inspector-trace-step-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.odoo-inspector-trace-step-location {
+  font-size: 10.5px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+}
+
+.odoo-inspector-btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.odoo-inspector-btn-ghost:hover {
+  background: var(--card-hover-bg);
+  color: var(--text-main);
+  border-color: var(--border-hover);
+}
+
+.odoo-inspector-badge-core {
+  background: rgba(100, 116, 139, 0.12);
+  color: var(--text-highlight);
+  border: 1px solid rgba(100, 116, 139, 0.28);
+}
+
+.odoo-inspector-badge-enterprise {
+  background: var(--odoo-accent-lilac-dim);
+  color: var(--odoo-brand-purple-hover);
+  border: 1px solid var(--odoo-border-purple);
+}
+
+.odoo-inspector-badge-studio {
+  background: rgba(217, 119, 6, 0.14);
+  color: #d97706;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.odoo-inspector-badge-custom {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+#odoo-inspector-element-highlight-box {
+  position: absolute !important;
+  pointer-events: none !important;
+  border: 2px solid #875A7B !important;
+  background-color: rgba(135, 90, 123, 0.2) !important;
+  box-shadow: 0 0 16px rgba(113, 75, 103, 0.55), inset 0 0 8px rgba(135, 90, 123, 0.25) !important;
+  z-index: 2147483635 !important;
+  transition: top 0.06s ease-out, left 0.06s ease-out, width 0.06s ease-out, height 0.06s ease-out !important;
+  display: none;
+  border-radius: 4px !important;
+  box-sizing: border-box !important;
+}
+
+#odoo-inspector-element-highlight-badge {
+  position: absolute !important;
+  top: -26px;
+  left: -2px;
+  background-color: #14161e !important;
+  color: #ffffff !important;
+  border: 1.5px solid #875A7B !important;
+  font-family: 'Montserrat', 'JetBrains Mono', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 3px 9px !important;
+  white-space: nowrap !important;
+  letter-spacing: 0.02em !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+  pointer-events: none !important;
+  z-index: 2147483636 !important;
+}
+
+body.odoo-inspecting-active,
+body.odoo-inspecting-active *:not(#odoo-super-inspector-container):not(#odoo-super-inspector-container *) {
+  cursor: crosshair !important;
+}
+
+#odoo-child-records-table-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(10, 11, 16, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2147483646;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#odoo-child-records-table-modal.odoo-theme-light {
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+.odoo-child-modal-table-row:hover td {
+  background-color: rgba(113, 75, 103, 0.08) !important;
+}
+
+.odoo-child-modal-table-row:hover td:first-child {
+  background-color: rgba(113, 75, 103, 0.18) !important;
+}
+
+#odoo-action-detail-modal,
+#odoo-shell-guide-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(10, 11, 16, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2147483646;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --odoo-brand-purple: #714B67;
+  --odoo-brand-purple-hover: #855b7b;
+  --odoo-accent-lilac: #875A7B;
+  --odoo-accent-lilac-soft: #A26E95;
+  --panel-bg: #111317;
+  --header-bg: #16181f;
+  --card-bg: #1c1f2b;
+  --card-hover-bg: #25293a;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-highlight: #ffffff;
+  --text-title: #cbd5e1;
+  --border-color: #2e3346;
+  --btn-bg: #1e2230;
+  --btn-text: #f1f5f9;
+  --btn-border: #3b4259;
+  --btn-primary-bg: #714B67;
+  --btn-primary-hover: #855b7b;
+  --btn-primary-text: #ffffff;
+}
+
+#odoo-action-detail-modal.odoo-theme-light,
+#odoo-shell-guide-modal.odoo-theme-light {
+  background-color: rgba(15, 23, 42, 0.5);
+  --odoo-brand-purple: #714B67;
+  --odoo-brand-purple-hover: #5d3d54;
+  --odoo-accent-lilac: #714B67;
+  --odoo-accent-lilac-soft: #875A7B;
+  --panel-bg: #f8fafc;
+  --header-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-hover-bg: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-highlight: #1e293b;
+  --text-title: #334155;
+  --border-color: #e2e8f0;
+  --btn-bg: #ffffff;
+  --btn-text: #0f172a;
+  --btn-border: #cbd5e1;
+  --btn-primary-bg: #714B67;
+  --btn-primary-hover: #5d3d54;
+  --btn-primary-text: #ffffff;
+}
+
+.odoo-action-modal-field-item {
+  background-color: #1a1d29 !important;
+  border: 1px solid #2e3448 !important;
+  border-left: 3px solid #875A7B !important;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.odoo-action-modal-field-item:hover {
+  border-color: #875A7B !important;
+}
+
+.odoo-theme-light .odoo-action-modal-field-item {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: 3px solid #714B67 !important;
+}
+
+.odoo-theme-light .odoo-action-modal-field-item:hover {
+  border-color: #714B67 !important;
+}
+
+.odoo-action-list-card:hover {
+  border-color: var(--odoo-brand-purple, #714B67) !important;
+  transform: translateY(-1px);
+}
+
+.odoo-shell-snippet-btn {
+  transition: all 0.15s ease;
+}
+
+.odoo-shell-snippet-btn:hover {
+  border-color: var(--odoo-brand-purple, #714B67) !important;
+  color: #D4A5C7 !important;
+  background-color: rgba(113, 75, 103, 0.12) !important;
+}
+
+.odoo-shell-history-block {
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.odoo-shell-history-block:hover {
+  border-color: var(--odoo-brand-purple, #714B67) !important;
+  transform: translateY(-1px);
+}
+
+.odoo-owl-tree-node-item:hover {
+  background-color: rgba(113, 75, 103, 0.16) !important;
+  border-color: rgba(135, 90, 123, 0.4) !important;
+}
+
+.odoo-owl-category-pill:hover,
+.odoo-owl-subtab-pill:hover {
+  filter: brightness(1.15);
+}
+
+.odoo-owl-section-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 9px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 5px;
+  border: 1px solid rgba(135, 90, 123, 0.45);
+  background: rgba(20, 21, 28, 0.9);
+  color: #D4A5C7;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.odoo-owl-section-btn:hover {
+  background: rgba(113, 75, 103, 0.35);
+  border-color: #A26E95;
+  color: #ffffff;
+  box-shadow: 0 0 6px rgba(113, 75, 103, 0.3);
+}
+
+.odoo-owl-section-btn-primary {
+  background: #714B67;
+  border-color: #875A7B;
+  color: #ffffff;
+}
+
+.odoo-owl-section-btn-primary:hover {
+  background: #855b7b;
+  border-color: #A26E95;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(113, 75, 103, 0.35);
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-owl-section-btn {
+  background: #ffffff;
+  border: 1px solid rgba(113, 75, 103, 0.35);
+  color: #714B67;
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-owl-section-btn:hover {
+  background: rgba(113, 75, 103, 0.1);
+  border-color: #714B67;
+  color: #5d3d54;
+  box-shadow: 0 1px 4px rgba(113, 75, 103, 0.15);
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-owl-section-btn-primary {
+  background: #714B67;
+  border-color: #5d3d54;
+  color: #ffffff;
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-owl-section-btn-primary:hover {
+  background: #5d3d54;
+  border-color: #43293c;
+  color: #ffffff;
+  box-shadow: 0 1px 6px rgba(113, 75, 103, 0.25);
+}
+
+.odoo-owl-picker-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  user-select: none;
+  background: #714B67;
+  color: #ffffff;
+  border: 1px solid #875A7B;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+.odoo-owl-picker-trigger-btn:hover {
+  background: #855b7b;
+  border-color: #A26E95;
+  box-shadow: 0 4px 12px rgba(113, 75, 103, 0.4);
+  transform: translateY(-1px);
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-owl-picker-trigger-btn {
+  background: #714B67;
+  color: #ffffff;
+  border: 1px solid #5d3d54;
+  box-shadow: 0 2px 8px rgba(113, 75, 103, 0.3);
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-owl-picker-trigger-btn:hover {
+  background: #5d3d54;
+  border-color: #43293c;
+  box-shadow: 0 4px 12px rgba(113, 75, 103, 0.4);
+  transform: translateY(-1px);
+}
+
+.odoo-owl-focus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  user-select: none;
+  background: rgba(113, 75, 103, 0.2);
+  color: #D4A5C7;
+  border: 1px solid #875A7B;
+  box-sizing: border-box;
+}
+
+.odoo-owl-focus-btn:hover {
+  background: rgba(113, 75, 103, 0.35);
+  border-color: #A26E95;
+  color: #ffffff;
+  box-shadow: 0 0 6px rgba(113, 75, 103, 0.3);
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-owl-focus-btn {
+  background: rgba(113, 75, 103, 0.12);
+  color: #714B67;
+  border: 1px solid #714B67;
+}
+
+#odoo-super-inspector-container.odoo-theme-light .odoo-owl-focus-btn:hover {
+  background: rgba(113, 75, 103, 0.2);
+  border-color: #5d3d54;
+  color: #43293c;
+}
+
+
+

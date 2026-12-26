@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "Odoocito",
+  "version": "1.0.0.8",
+  "description": "Odoocito: Inspector profundo y asistente de desarrollo para Odoo ERP. Analisis de modelos, dependencias, vistas heredadas y consola ORM en vivo.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "odoo-super-inspector@odootools.org",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "scripts/blocked_instances_manager.js",
+      "background/service_worker.js"
+    ]
+  },
+  "action": {
+    "default_title": "Odoocito",
+    "default_popup": "ui/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "scripts/blocked_instances_manager.js",
+        "scripts/educational_guides.js",
+        "scripts/views_engine.js",
+        "scripts/menus_engine.js",
+        "ui/inspector_ui_renderer.js",
+        "scripts/element_highlighter.js",
+        "scripts/extension_orchestrator.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "scripts/odoo_runtime_bridge.js",
+        "ui/dark_theme.css",
+        "icons/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "commands": {
+    "toggle_inspector": {
+      "suggested_key": {
+        "default": "Alt+O"
+      },
+      "description": "Alternar apertura de Odoocito"
+    }
+  }
+}
